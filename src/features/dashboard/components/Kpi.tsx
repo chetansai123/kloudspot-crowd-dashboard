@@ -13,7 +13,9 @@ export function Kpi({ label, value, current, previous, isToday }: Props) {
       <h3 className="text-sm font-medium">{label}</h3>
       <p className="my-2 text-2xl font-semibold tabular-nums">{value}</p>
       {change === null ? (
-        <p className="text-xs text-muted">No data for {comparedTo}</p>
+        <p className="text-xs text-muted">
+          No data for {isToday ? 'this time yesterday' : comparedTo}
+        </p>
       ) : (
         <p className="grid gap-1 text-xs text-muted">
           <Icon className={`size-4 ${change < 0 ? 'text-down' : 'text-up'}`} aria-hidden="true" />

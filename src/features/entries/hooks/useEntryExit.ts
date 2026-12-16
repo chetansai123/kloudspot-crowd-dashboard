@@ -24,7 +24,10 @@ export function useEntryExit() {
   })
 
   const goToPage = (nextPage: number) =>
-    setView((view) => ({ page: nextPage, anchor: view.page === 1 ? Date.now() : view.anchor }))
+    setView((view) => ({
+      page: nextPage,
+      anchor: view.page === 1 ? (query.data?.toUtc ?? Date.now()) : view.anchor,
+    }))
 
   return { query, page, goToPage }
 }

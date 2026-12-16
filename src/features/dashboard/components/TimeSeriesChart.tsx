@@ -10,7 +10,8 @@ import {
 } from 'recharts'
 import { formatHour, formatTime } from '@/lib/time'
 
-const HOUR_MS = 3_600_000
+const MINUTE_MS = 60_000
+const HOUR_MS = 60 * MINUTE_MS
 const tick = { fontSize: 12, fill: 'var(--color-muted)' }
 
 type Series = { key: string; name: string; color: string }
@@ -43,9 +44,11 @@ function LiveBadge({ viewBox }: { viewBox?: { x?: number; y?: number } }) {
 export function TimeSeriesChart({ data, series, timeZone, liveAt }: Props) {
   const start = data[0].utc
   const end = data[data.length - 1].utc + HOUR_MS
+  const minutesPastHour = Number(formatHour(start, timeZone).split(':')[1])
+  const firstTick = start + ((60 - minutesPastHour) % 60) * MINUTE_MS
   const ticks = Array.from(
-    { length: Math.floor((end - start) / HOUR_MS) + 1 },
-    (_, index) => start + index * HOUR_MS,
+    { length: Math.floor((end - firstTick) / HOUR_MS) + 1 },
+    (_, index) => firstTick + index * HOUR_MS,
   )
 
   return (
