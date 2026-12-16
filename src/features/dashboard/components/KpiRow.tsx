@@ -1,11 +1,11 @@
 import { Card } from '@/components/Card'
 import { DataState } from '@/components/DataState'
+import { useFilters } from '@/filters/context'
 import { getDwell, getFootfall, getOccupancy } from '@/features/dashboard/api'
-import { averageOccupancy } from '@/features/dashboard/buckets'
+import { averageOccupancy, freshLive, latestOccupancy } from '@/features/dashboard/buckets'
 import { Kpi } from '@/features/dashboard/components/Kpi'
 import { useDayAnalytics } from '@/features/dashboard/hooks/useDayAnalytics'
-import { useFilters } from '@/features/filters/context'
-import { useLiveOccupancy } from '@/features/live/hooks/useLiveData'
+import { useLiveOccupancy } from '@/hooks/useLiveData'
 import { formatCount, formatDwellLong } from '@/lib/format'
 
 export function KpiRow() {
@@ -19,32 +19,30 @@ export function KpiRow() {
     <div className="grid gap-3 md:grid-cols-3">
       <Card className="grid gap-4 sm:grid-cols-2 sm:divide-x sm:divide-line md:col-span-2">
         <DataState query={occupancy}>
-          {({ current, previous }) => {
-            const value = isToday
-              ? (live?.siteOccupancy ?? current.buckets.at(-1)?.avg ?? 0)
-              : averageOccupancy(current.buckets)
-            return (
-              <Kpi
-                label={isToday ? 'Live Occupancy' : 'Avg Occupancy'}
-                value={formatCount(value)}
-                current={value}
-                previous={
-                  isToday ? (previous.buckets.at(-1)?.avg ?? 0) : averageOccupancy(previous.buckets)
-                }
-                isToday={isToday}
-              />
-            )
-          }}
+          {({ current, previous }) => (
+            <Kpi
+              label={isToday ? 'Live Occupancy' : 'Avg Occupancy'}
+              current={
+                isToday
+                  ? (freshLive(live, current.buckets)?.siteOccupancy ??
+                    latestOccupancy(current.buckets))
+                  : averageOccupancy(current.buckets)
+              }
+              previous={
+                isToday ? latestOccupancy(previous.buckets) : averageOccupancy(previous.buckets)
+              }
+              format={formatCount}
+            />
+          )}
         </DataState>
         <div className="sm:pl-6">
           <DataState query={footfall}>
             {({ current, previous }) => (
               <Kpi
                 label={isToday ? 'Today’s Footfall' : 'Footfall'}
-                value={formatCount(current.footfall)}
                 current={current.footfall}
                 previous={previous.footfall}
-                isToday={isToday}
+                format={formatCount}
               />
             )}
           </DataState>
@@ -55,10 +53,9 @@ export function KpiRow() {
           {({ current, previous }) => (
             <Kpi
               label="Avg Dwell Time"
-              value={formatDwellLong(current.avgDwellMinutes)}
               current={current.avgDwellMinutes}
               previous={previous.avgDwellMinutes}
-              isToday={isToday}
+              format={formatDwellLong}
             />
           )}
         </DataState>

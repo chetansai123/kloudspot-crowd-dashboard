@@ -1,6 +1,7 @@
+import { createEmitter } from '@/lib/emitter'
+
 const KEY = 'crowd.token'
-const listeners = new Set<() => void>()
-const notify = () => listeners.forEach((listener) => listener())
+const { notify, subscribe } = createEmitter()
 
 export const authToken = {
   get: () => sessionStorage.getItem(KEY),
@@ -12,10 +13,5 @@ export const authToken = {
     sessionStorage.removeItem(KEY)
     notify()
   },
-  subscribe: (listener: () => void) => {
-    listeners.add(listener)
-    return () => {
-      listeners.delete(listener)
-    }
-  },
+  subscribe,
 }

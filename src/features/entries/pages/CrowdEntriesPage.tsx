@@ -2,8 +2,8 @@ import { DataState } from '@/components/DataState'
 import { EntriesTable } from '@/features/entries/components/EntriesTable'
 import { Pagination } from '@/features/entries/components/Pagination'
 import { useEntryExit } from '@/features/entries/hooks/useEntryExit'
-import { PageHeader } from '@/features/layout/PageHeader'
-import { useFilters } from '@/features/filters/context'
+import { PageHeader } from '@/components/PageHeader'
+import { useFilters } from '@/filters/context'
 
 function Entries() {
   const { site } = useFilters()

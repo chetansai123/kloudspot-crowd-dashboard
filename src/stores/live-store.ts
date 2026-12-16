@@ -1,23 +1,17 @@
+import { createEmitter } from '@/lib/emitter'
 import type { AlertEvent, LiveOccupancyEvent } from '@/types/api'
 
-export type LiveStatus = 'connecting' | 'live' | 'offline'
+type LiveStatus = 'connecting' | 'live' | 'offline'
 
 const MAX_ALERTS = 500
-const listeners = new Set<() => void>()
+const { notify, subscribe } = createEmitter()
 
 let status: LiveStatus = 'connecting'
 let alerts: AlertEvent[] = []
 let occupancy: Partial<Record<string, LiveOccupancyEvent>> = {}
 
-const notify = () => listeners.forEach((listener) => listener())
-
 export const liveStore = {
-  subscribe: (listener: () => void) => {
-    listeners.add(listener)
-    return () => {
-      listeners.delete(listener)
-    }
-  },
+  subscribe,
   getStatus: () => status,
   getAlerts: () => alerts,
   getOccupancy: (siteId: string) => occupancy[siteId],

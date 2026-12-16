@@ -1,4 +1,4 @@
-import { DateFilter } from '@/features/filters/components/DateFilter'
+import { DateFilter } from '@/filters/components/DateFilter'
 
 export function PageHeader({ title }: { title: string }) {
   return (

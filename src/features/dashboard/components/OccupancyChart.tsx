@@ -1,14 +1,14 @@
 import { Card } from '@/components/Card'
 import { DataState } from '@/components/DataState'
 import { getOccupancy } from '@/features/dashboard/api'
-import { trimLeadingEmpty } from '@/features/dashboard/buckets'
+import { freshLive, trimLeadingEmpty } from '@/features/dashboard/buckets'
 import { Legend } from '@/features/dashboard/components/Legend'
 import { TimeSeriesChart } from '@/features/dashboard/components/TimeSeriesChart'
 import { useDayAnalytics } from '@/features/dashboard/hooks/useDayAnalytics'
-import { useFilters } from '@/features/filters/context'
-import { useLiveOccupancy } from '@/features/live/hooks/useLiveData'
+import { useFilters } from '@/filters/context'
+import { useLiveOccupancy } from '@/hooks/useLiveData'
 
-const series = [{ key: 'avg', name: 'Occupancy', color: 'var(--color-occupancy)' }]
+const series = [{ key: 'avg' as const, name: 'Occupancy', color: 'var(--color-occupancy)' }]
 
 export function OccupancyChart() {
   const { site, isToday } = useFilters()
@@ -27,10 +27,8 @@ export function OccupancyChart() {
       >
         {({ current }) => {
           const buckets = trimLeadingEmpty(current.buckets, (bucket) => bucket.avg)
-          const livePoint =
-            isToday && live && live.ts > (buckets.at(-1)?.utc ?? 0)
-              ? { utc: live.ts, avg: live.siteOccupancy }
-              : undefined
+          const reading = isToday ? freshLive(live, buckets) : undefined
+          const livePoint = reading && { utc: reading.ts, avg: reading.siteOccupancy }
           const data = livePoint ? [...buckets, livePoint] : buckets
           return (
             <TimeSeriesChart

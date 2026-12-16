@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { Site } from '@/types/api'
 
-export type Filters = {
+type Filters = {
   sites: Site[]
   site: Site
   selectSite: (siteId: string) => void

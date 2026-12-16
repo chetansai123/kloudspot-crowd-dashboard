@@ -70,7 +70,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="h-[42px] rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-70"
+        className="h-10.5 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-70"
       >
         {mutation.isPending ? 'Logging in…' : 'Login'}
       </button>

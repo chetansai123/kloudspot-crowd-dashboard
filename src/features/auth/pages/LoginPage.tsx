@@ -1,9 +1,10 @@
 import { Navigate } from 'react-router'
 import { AuthCard } from '@/features/auth/components/AuthCard'
-import { useAuthToken } from '@/features/auth/useAuthToken'
+import { useAuthToken } from '@/features/auth/hooks/useAuthToken'
 
 export default function LoginPage() {
-  if (useAuthToken()) return <Navigate to="/overview" replace />
+  const token = useAuthToken()
+  if (token) return <Navigate to="/overview" replace />
 
   return (
     <main className="login-surface grid min-h-dvh items-center gap-10 p-6 lg:grid-cols-[1fr_auto] lg:px-[11.5vw]">

@@ -1,12 +1,18 @@
 import { useEffect } from 'react'
-import { io } from 'socket.io-client'
+import { io, type Socket } from 'socket.io-client'
 import { env } from '@/config/env'
-import { liveStore } from '@/features/live/store'
 import { authToken } from '@/lib/auth-token'
+import { liveStore } from '@/stores/live-store'
+import type { AlertEvent, LiveOccupancyEvent } from '@/types/api'
+
+type LiveEvents = {
+  alert: (event: AlertEvent) => void
+  live_occupancy: (event: LiveOccupancyEvent) => void
+}
 
 export function useLiveConnection() {
   useEffect(() => {
-    const socket = io(env.apiUrl, { auth: { token: authToken.get() } })
+    const socket: Socket<LiveEvents> = io(env.apiUrl, { auth: { token: authToken.get() } })
     socket.on('connect', () => liveStore.setStatus('live'))
     socket.on('disconnect', (reason) => {
       liveStore.setStatus('offline')

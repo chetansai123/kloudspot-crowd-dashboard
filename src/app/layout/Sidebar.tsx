@@ -11,7 +11,7 @@ const links = [
 type Props = { collapsed: boolean; onToggle: () => void; onNavigate?: () => void }
 
 export function Sidebar({ collapsed, onToggle, onNavigate }: Props) {
-  const itemClass = `flex w-full h-[50px] items-center gap-4 rounded border-l-4 px-3 text-base text-white ${
+  const itemClass = `flex w-full h-12.5 items-center gap-4 rounded border-l-4 px-3 text-base text-white ${
     collapsed ? 'justify-center' : ''
   }`
 

@@ -14,11 +14,11 @@ const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
 const tick = { fontSize: 14, fill: 'var(--color-muted)' }
 
-type Series = { key: string; name: string; color: string }
+type Series<K extends string> = { key: K; name: string; color: string }
 
-type Props = {
-  data: ({ utc: number } & Record<string, unknown>)[]
-  series: Series[]
+type Props<K extends string> = {
+  data: Record<K | 'utc', number>[]
+  series: Series<K>[]
   timeZone: string
   liveAt?: number
 }
@@ -41,16 +41,16 @@ function LiveBadge({ viewBox }: { viewBox?: { x?: number; y?: number } }) {
   )
 }
 
-function describe(data: Props['data'], series: Series[]) {
+function summarize<K extends string>({ data, series }: Pick<Props<K>, 'data' | 'series'>) {
   return series
     .map(({ key, name }) => {
-      const values = data.map((point) => Math.round(Number(point[key])))
+      const values = data.map((point) => Math.round(point[key]))
       return `${name}: between ${Math.min(...values)} and ${Math.max(...values)}, latest ${values.at(-1)}`
     })
     .join('. ')
 }
 
-export function TimeSeriesChart({ data, series, timeZone, liveAt }: Props) {
+export function TimeSeriesChart<K extends string>({ data, series, timeZone, liveAt }: Props<K>) {
   const start = data[0].utc
   const end = data[data.length - 1].utc + HOUR_MS
   const minutesPastHour = Number(formatHour(start, timeZone).split(':')[1])
@@ -61,7 +61,7 @@ export function TimeSeriesChart({ data, series, timeZone, liveAt }: Props) {
   )
 
   return (
-    <figure aria-label={describe(data, series)}>
+    <figure aria-label={summarize({ data, series })}>
       <ResponsiveContainer width="100%" height={240}>
         <AreaChart data={data} margin={{ top: 12, right: 8, bottom: 20, left: 0 }}>
           <defs>

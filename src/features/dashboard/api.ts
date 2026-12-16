@@ -7,14 +7,14 @@ import type {
   RangeRequest,
 } from '@/types/api'
 
-const analytics =
+const createAnalyticsRequest =
   <T>(path: string) =>
   async (range: RangeRequest) => {
     const { data } = await apiClient.post<T>(`/analytics/${path}`, range)
     return data
   }
 
-export const getFootfall = analytics<FootfallResponse>('footfall')
-export const getDwell = analytics<DwellResponse>('dwell')
-export const getOccupancy = analytics<OccupancyResponse>('occupancy')
-export const getDemographics = analytics<DemographicsResponse>('demographics')
+export const getFootfall = createAnalyticsRequest<FootfallResponse>('footfall')
+export const getDwell = createAnalyticsRequest<DwellResponse>('dwell')
+export const getOccupancy = createAnalyticsRequest<OccupancyResponse>('occupancy')
+export const getDemographics = createAnalyticsRequest<DemographicsResponse>('demographics')

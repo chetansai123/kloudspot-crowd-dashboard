@@ -1,5 +1,5 @@
 import { ChevronDown, MapPin } from 'lucide-react'
-import { useFilters } from '@/features/filters/context'
+import { useFilters } from '@/filters/context'
 
 export function SiteSelect() {
   const { sites, site, selectSite } = useFilters()

@@ -1,12 +1,12 @@
 import { Calendar } from 'lucide-react'
 import { useRef } from 'react'
-import { useFilters } from '@/features/filters/context'
-import { formatLongDate } from '@/lib/time'
+import { useFilters } from '@/filters/context'
+import { formatLongDate, utcMidnight } from '@/lib/time'
 
 export function DateFilter() {
   const { site, date, today, isToday, selectDate } = useFilters()
   const inputRef = useRef<HTMLInputElement>(null)
-  const label = isToday ? 'Today' : formatLongDate(Date.parse(`${date}T00:00:00Z`), 'UTC')
+  const label = isToday ? 'Today' : formatLongDate(utcMidnight(date), 'UTC')
 
   return (
     <div className="relative">

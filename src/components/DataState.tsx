@@ -4,7 +4,7 @@ import type { ApiError } from '@/lib/api-error'
 
 type Props<T> = {
   query: UseQueryResult<T, ApiError>
-  children: (data: T) => ReactNode
+  children?: (data: T) => ReactNode
   isEmpty?: (data: T) => boolean
   emptyMessage?: string
   className?: string
@@ -33,7 +33,7 @@ export function DataState<T>({
       <div role="alert" className={`grid place-content-center gap-2 text-center ${className}`}>
         <p className="text-sm text-muted">{error.message}</p>
         <button type="button" onClick={() => refetch()} className="text-sm font-medium text-brand">
-          Try again
+          Retry
         </button>
       </div>
     )
@@ -48,7 +48,7 @@ export function DataState<T>({
           {emptyMessage}
         </p>
       ) : (
-        children(data)
+        children?.(data)
       )}
       {staleReason && (
         <p role="status" className="text-center text-xs text-down">

@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import { liveStore } from '@/features/live/store'
+import { liveStore } from '@/stores/live-store'
 
 export const useLiveStatus = () => useSyncExternalStore(liveStore.subscribe, liveStore.getStatus)
 

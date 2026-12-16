@@ -1,5 +1,7 @@
 const DAY_MS = 86_400_000
 
+export const utcMidnight = (dateKey: string) => Date.parse(`${dateKey}T00:00:00Z`)
+
 const format = (utc: number, options: Intl.DateTimeFormatOptions, locale = 'en-US') =>
   new Intl.DateTimeFormat(locale, options).format(utc)
 
@@ -43,13 +45,13 @@ function offsetMs(utc: number, timeZone: string) {
 }
 
 export function startOfDay(dateKey: string, timeZone: string) {
-  const midnight = Date.parse(`${dateKey}T00:00:00Z`)
+  const midnight = utcMidnight(dateKey)
   const guess = midnight - offsetMs(midnight, timeZone)
   return midnight - offsetMs(guess, timeZone)
 }
 
 export const shiftDateKey = (dateKey: string, days: number) =>
-  new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
+  new Date(utcMidnight(dateKey) + days * DAY_MS).toISOString().slice(0, 10)
 
 export function dayRanges(dateKey: string, timeZone: string, now = Date.now()) {
   const fromUtc = startOfDay(dateKey, timeZone)

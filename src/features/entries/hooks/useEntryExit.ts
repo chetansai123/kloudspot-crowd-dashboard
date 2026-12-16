@@ -1,21 +1,21 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getEntryExit } from '@/features/entries/api'
-import { useFilters } from '@/features/filters/context'
+import { useFilters } from '@/filters/context'
 import { dayRanges } from '@/lib/time'
 
 const PAGE_SIZE = 10
 
 export function useEntryExit() {
   const { site, date, today } = useFilters()
-  const [{ page, anchor }, setView] = useState(() => ({ page: 1, anchor: Date.now() }))
+  const [{ page, anchor }, setView] = useState<{ page: number; anchor?: number }>({ page: 1 })
 
   const query = useQuery({
-    queryKey: ['entry-exit', site.siteId, date, page, page === 1 ? null : anchor],
+    queryKey: ['entry-exit', site.siteId, date, page, anchor],
     queryFn: () =>
       getEntryExit({
         siteId: site.siteId,
-        ...dayRanges(date, site.timezone, page === 1 ? Date.now() : anchor).current,
+        ...dayRanges(date, site.timezone, anchor).current,
         pageSize: PAGE_SIZE,
         pageNumber: page,
       }),
@@ -26,7 +26,7 @@ export function useEntryExit() {
   const goToPage = (nextPage: number) =>
     setView((view) => ({
       page: nextPage,
-      anchor: view.page === 1 ? (query.data?.toUtc ?? Date.now()) : view.anchor,
+      anchor: nextPage === 1 ? undefined : (view.anchor ?? query.data?.toUtc ?? Date.now()),
     }))
 
   return { query, page, goToPage }

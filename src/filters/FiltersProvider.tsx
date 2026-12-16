@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
 import { DataState } from '@/components/DataState'
-import { getSites } from '@/features/filters/api'
-import { FiltersContext } from '@/features/filters/context'
+import { getSites } from '@/filters/api'
+import { FiltersContext } from '@/filters/context'
 import { authToken } from '@/lib/auth-token'
-import { useToday } from '@/lib/useToday'
+import { useToday } from '@/hooks/useToday'
 import type { Site } from '@/types/api'
 
 const SITE_KEY = 'crowd.siteId'
@@ -20,9 +20,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
           isEmpty={(sites) => sites.length === 0}
           emptyMessage="No sites are assigned to this account."
           className="h-24 w-72"
-        >
-          {() => null}
-        </DataState>
+        />
         <button type="button" onClick={authToken.clear} className="text-sm text-muted underline">
           Logout
         </button>

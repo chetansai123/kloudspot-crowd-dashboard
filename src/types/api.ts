@@ -1,10 +1,9 @@
 export type LoginRequest = { email: string; password: string }
 export type LoginResponse = { token: string }
 
-export type SecurityLevel = 'high' | 'medium' | 'low'
-export type Severity = SecurityLevel
+export type Severity = 'high' | 'medium' | 'low'
 
-export type Zone = { zoneId: string; name: string; securityLevel: SecurityLevel }
+export type Zone = { zoneId: string; name: string; securityLevel: Severity }
 
 export type Site = {
   siteId: string

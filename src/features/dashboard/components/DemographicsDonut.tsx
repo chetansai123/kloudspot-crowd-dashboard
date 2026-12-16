@@ -1,4 +1,4 @@
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { FemaleIcon, MaleIcon } from '@/features/dashboard/components/PersonIcons'
 import type { DemographicsBucket } from '@/types/api'
 
@@ -7,8 +7,8 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
   const female = buckets.reduce((sum, bucket) => sum + bucket.female, 0)
   const malePercent = Math.round((male / (male + female)) * 100)
   const slices = [
-    { name: 'Males', value: malePercent, color: 'var(--color-male)', Icon: MaleIcon },
-    { name: 'Females', value: 100 - malePercent, color: 'var(--color-female)', Icon: FemaleIcon },
+    { name: 'Males', value: malePercent, fill: 'var(--color-male)', Icon: MaleIcon },
+    { name: 'Females', value: 100 - malePercent, fill: 'var(--color-female)', Icon: FemaleIcon },
   ]
 
   return (
@@ -26,11 +26,7 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
               paddingAngle={4}
               cornerRadius={5}
               isAnimationActive={false}
-            >
-              {slices.map(({ name, color }) => (
-                <Cell key={name} fill={color} />
-              ))}
-            </Pie>
+            />
             <Tooltip formatter={(value) => `${value}%`} />
           </PieChart>
         </ResponsiveContainer>
@@ -40,9 +36,9 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
         </p>
       </div>
       <ul className="grid gap-1 text-sm">
-        {slices.map(({ name, value, color, Icon }) => (
+        {slices.map(({ name, value, fill, Icon }) => (
           <li key={name} className="flex items-center gap-2">
-            <Icon color={color} />
+            <Icon color={fill} />
             <span>
               <strong>{value}%</strong> {name}
             </span>

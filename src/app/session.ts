@@ -1,4 +1,4 @@
-import { liveStore } from '@/features/live/store'
+import { liveStore } from '@/stores/live-store'
 import { authToken } from '@/lib/auth-token'
 import { queryClient } from '@/lib/query-client'
 

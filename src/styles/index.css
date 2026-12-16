@@ -18,6 +18,8 @@
   --color-severity-high: #b42318;
   --color-severity-medium: #ff9800;
   --color-severity-low: #00a87a;
+  --color-table-head: #e8e8e8;
+  --color-table-text: #696974;
 }
 
 body {

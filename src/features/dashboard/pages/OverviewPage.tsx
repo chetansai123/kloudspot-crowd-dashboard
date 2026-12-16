@@ -1,7 +1,7 @@
 import { Demographics } from '@/features/dashboard/components/Demographics'
 import { KpiRow } from '@/features/dashboard/components/KpiRow'
 import { OccupancyChart } from '@/features/dashboard/components/OccupancyChart'
-import { PageHeader } from '@/features/layout/PageHeader'
+import { PageHeader } from '@/components/PageHeader'
 
 export default function OverviewPage() {
   return (
