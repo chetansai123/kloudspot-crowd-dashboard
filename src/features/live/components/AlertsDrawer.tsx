@@ -42,8 +42,8 @@ export function AlertsDrawer() {
           aria-describedby={undefined}
           className="drawer fixed inset-y-0 right-0 flex w-full max-w-80 flex-col rounded-l-2xl bg-white shadow-xl"
         >
-          <div className="flex items-center justify-between p-4">
-            <Dialog.Title className="text-lg font-semibold">Alerts</Dialog.Title>
+          <div className="flex items-center justify-between p-3">
+            <Dialog.Title className="text-base font-semibold">Alerts</Dialog.Title>
             <Dialog.Close aria-label="Close alerts" className="grid size-9 place-content-center">
               <X className="size-5" />
             </Dialog.Close>
@@ -53,11 +53,11 @@ export function AlertsDrawer() {
               No alerts yet for {site.name}. New entries and exits appear here as they happen.
             </p>
           ) : (
-            <ul className="grid content-start gap-3 overflow-y-auto px-4 pb-4">
+            <ul className="grid content-start gap-3 overflow-y-auto px-3 pb-3">
               {alerts.slice(0, VISIBLE_ALERTS).map((alert, index) => (
                 <li
                   key={alert.eventId}
-                  className={`rounded-2xl border p-4 ${
+                  className={`rounded-2xl border px-3 py-4 ${
                     index === 0 ? 'border-brand bg-brand-tint' : 'border-line-strong'
                   }`}
                 >
@@ -76,7 +76,7 @@ export function AlertsDrawer() {
                       {alert.zoneName}
                     </p>
                     <span
-                      className={`rounded-md px-3 py-1 text-xs font-medium text-white capitalize ${severityClass[alert.severity]}`}
+                      className={`rounded px-2 py-1 text-xs font-medium text-white capitalize ${severityClass[alert.severity]}`}
                     >
                       {alert.severity}
                     </span>

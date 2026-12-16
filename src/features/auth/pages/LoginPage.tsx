@@ -6,8 +6,8 @@ export default function LoginPage() {
   if (useAuthToken()) return <Navigate to="/overview" replace />
 
   return (
-    <main className="login-surface grid min-h-dvh items-center gap-10 p-6 lg:grid-cols-[1fr_auto] lg:px-[10vw]">
-      <h1 className="text-2xl leading-tight font-semibold text-white sm:text-3xl xl:text-4xl">
+    <main className="login-surface grid min-h-dvh items-center gap-10 p-6 lg:grid-cols-[1fr_auto] lg:px-[11.5vw]">
+      <h1 className="text-2xl leading-tight font-semibold tracking-[0.02em] text-white sm:text-[2rem] sm:leading-10">
         Welcome to the <br />
         <span className="sm:whitespace-nowrap">Crowd Management System</span>
       </h1>

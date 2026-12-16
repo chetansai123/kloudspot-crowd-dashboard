@@ -8,8 +8,8 @@ export function AuthCard() {
   const [showSignUp, setShowSignUp] = useState(false)
 
   return (
-    <div className="w-full max-w-sm justify-self-center overflow-clip rounded-xl bg-white shadow-2xl lg:w-[22.5rem]">
-      <div className="brand-surface grid h-24 place-content-center">
+    <div className="w-full max-w-sm justify-self-center overflow-clip rounded-lg bg-white shadow-2xl lg:w-[22.5rem]">
+      <div className="brand-surface grid h-27 place-content-center">
         <Logo />
       </div>
       <div

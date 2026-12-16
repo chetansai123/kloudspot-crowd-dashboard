@@ -13,7 +13,7 @@ export function DateFilter() {
       <button
         type="button"
         onClick={() => inputRef.current?.showPicker()}
-        className="flex items-center whitespace-nowrap sm:min-w-40 gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm"
+        className="flex items-center whitespace-nowrap sm:min-w-50 gap-2 rounded-md h-10 border border-line-strong bg-white px-4 text-base"
       >
         <Calendar className="size-4" aria-hidden="true" />
         {label}

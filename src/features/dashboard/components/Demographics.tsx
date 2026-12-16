@@ -29,7 +29,7 @@ export function Demographics() {
   })
 
   return (
-    <div className="grid gap-3 lg:grid-cols-[18rem_1fr]">
+    <div className="grid gap-3 lg:grid-cols-[20.5rem_1fr]">
       <Card title="Chart of Demographics">
         <DataState query={demographics} isEmpty={isEmpty} className="h-60">
           {({ buckets }) => <DemographicsDonut buckets={buckets} />}

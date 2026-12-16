@@ -11,12 +11,12 @@ const links = [
 type Props = { collapsed: boolean; onToggle: () => void; onNavigate?: () => void }
 
 export function Sidebar({ collapsed, onToggle, onNavigate }: Props) {
-  const itemClass = `flex w-full items-center gap-4 rounded-md border-l-4 px-3 py-2.5 text-sm text-white ${
+  const itemClass = `flex w-full h-[50px] items-center gap-4 rounded border-l-4 px-3 text-base text-white ${
     collapsed ? 'justify-center' : ''
   }`
 
   return (
-    <div className="brand-surface flex h-full flex-col gap-4 p-2">
+    <div className="brand-surface flex h-full flex-col gap-4 p-3">
       <div className="flex h-12 items-center justify-between px-1">
         {!collapsed && <Logo />}
         <button
@@ -37,7 +37,7 @@ export function Sidebar({ collapsed, onToggle, onNavigate }: Props) {
             onClick={onNavigate}
             aria-label={label}
             className={({ isActive }) =>
-              `${itemClass} ${isActive ? 'border-white bg-white/20' : 'border-transparent hover:bg-white/10'}`
+              `${itemClass} ${isActive ? 'border-white bg-white/30' : 'border-transparent hover:bg-white/10'}`
             }
           >
             <Icon className="size-5 shrink-0" aria-hidden="true" />

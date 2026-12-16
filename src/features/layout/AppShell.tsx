@@ -19,12 +19,12 @@ export default function AppShell() {
     <FiltersProvider>
       <div className="flex min-h-dvh">
         <aside
-          className={`sticky top-0 hidden h-dvh shrink-0 lg:block ${collapsed ? 'w-16' : 'w-52'}`}
+          className={`sticky top-0 hidden h-dvh shrink-0 lg:block ${collapsed ? 'w-20' : 'w-60'}`}
         >
           <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
         </aside>
         <div className="min-w-0 flex-1">
-          <header className="flex h-14 items-center gap-3 border-b border-line bg-white px-3 sm:px-5">
+          <header className="flex h-16 items-center gap-3 border-b border-line bg-white px-3 sm:px-5">
             <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
               <Dialog.Trigger aria-label="Open navigation" className="lg:hidden">
                 <Menu className="size-5" />
@@ -63,7 +63,7 @@ export default function AppShell() {
               Live updates are disconnected. Reconnecting…
             </p>
           )}
-          <main className="grid gap-4 p-3 sm:p-5">
+          <main className="grid gap-4 p-3 sm:p-6">
             <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-line/70" />}>
               <Outlet />
             </Suspense>

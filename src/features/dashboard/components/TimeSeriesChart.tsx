@@ -12,7 +12,7 @@ import { formatHour, formatTime } from '@/lib/time'
 
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
-const tick = { fontSize: 12, fill: 'var(--color-muted)' }
+const tick = { fontSize: 14, fill: 'var(--color-muted)' }
 
 type Series = { key: string; name: string; color: string }
 

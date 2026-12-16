@@ -7,10 +7,10 @@ export default function OverviewPage() {
   return (
     <>
       <PageHeader title="Overview" />
-      <h2 className="font-medium">Occupancy</h2>
+      <h2 className="text-lg font-medium">Occupancy</h2>
       <KpiRow />
       <OccupancyChart />
-      <h2 className="font-medium">Demographics</h2>
+      <h2 className="text-lg font-medium">Demographics</h2>
       <Demographics />
     </>
   )

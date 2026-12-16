@@ -14,13 +14,13 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
   return (
     <div className="grid gap-3">
       <div className="relative">
-        <ResponsiveContainer width="100%" height={180}>
+        <ResponsiveContainer width="100%" height={190}>
           <PieChart>
             <Pie
               data={slices}
               dataKey="value"
-              innerRadius={60}
-              outerRadius={80}
+              innerRadius={66}
+              outerRadius={88}
               startAngle={105}
               endAngle={465}
               paddingAngle={4}

@@ -10,14 +10,14 @@ export function Kpi({ label, value, current, previous, isToday }: Props) {
 
   return (
     <div>
-      <h3 className="text-sm font-medium">{label}</h3>
-      <p className="my-2 text-2xl font-semibold tabular-nums">{value}</p>
+      <h3 className="text-base font-medium">{label}</h3>
+      <p className="my-2 text-2xl font-medium tabular-nums">{value}</p>
       {change === null ? (
-        <p className="text-xs text-muted">
+        <p className="text-sm font-light text-ink">
           No data for {isToday ? 'this time yesterday' : comparedTo}
         </p>
       ) : (
-        <p className="grid gap-1 text-xs text-muted">
+        <p className="grid gap-1 text-sm font-light text-ink">
           <Icon className={`size-4 ${change < 0 ? 'text-down' : 'text-up'}`} aria-hidden="true" />
           {change === 0
             ? `Same as ${comparedTo}`

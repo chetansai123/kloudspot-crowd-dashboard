@@ -11,7 +11,7 @@ export function SiteSelect() {
       <select
         value={site.siteId}
         onChange={(event) => selectSite(event.target.value)}
-        className="w-full max-w-64 appearance-none truncate rounded-md border border-line bg-white py-2 pr-8 pl-8 text-sm"
+        className="w-full max-w-64 appearance-none truncate rounded-md border border-line-strong bg-white py-2 pr-8 pl-8 text-base"
       >
         {sites.map(({ siteId, name }) => (
           <option key={siteId} value={siteId}>

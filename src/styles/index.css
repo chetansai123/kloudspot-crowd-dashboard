@@ -2,17 +2,17 @@
 
 @theme {
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #00857f;
-  --color-brand-dark: #006c68;
-  --color-brand-tint: #d5f2f0;
-  --color-ink: #1f252d;
+  --color-brand: #009490;
+  --color-brand-dark: #007a77;
+  --color-brand-tint: #cef2f1;
+  --color-ink: #1d1d1b;
   --color-muted: #5f6773;
   --color-line: #e7eaee;
-  --color-line-strong: #d0d5dd;
+  --color-line-strong: #d2d4d9;
   --color-canvas: #f7f8fa;
   --color-occupancy: #5f9f9d;
-  --color-male: #5f9f9d;
-  --color-female: #9fd5d2;
+  --color-male: #7fb2b1;
+  --color-female: #b5e0df;
   --color-up: #0b7a55;
   --color-down: #b42323;
   --color-severity-high: #b42318;
@@ -42,7 +42,7 @@ button {
 .brand-surface {
   background:
     url('/network.svg') center / cover,
-    linear-gradient(180deg, #1b383b 0%, #0b5c59 45%, #172a2d 100%);
+    radial-gradient(circle at 50% 45%, #0a5d5c 0%, #282829 100%);
 }
 
 .login-surface {
