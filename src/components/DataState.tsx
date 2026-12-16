@@ -20,7 +20,7 @@ export function DataState<T>({
   const { data, error, fetchStatus, refetch } = query
 
   if (data === undefined) {
-    if (!error) {
+    if (!error && fetchStatus !== 'paused') {
       return (
         <div
           role="status"
@@ -31,7 +31,7 @@ export function DataState<T>({
     }
     return (
       <div role="alert" className={`grid place-content-center gap-2 text-center ${className}`}>
-        <p className="text-sm text-muted">{error.message}</p>
+        <p className="text-sm text-muted">{error?.message ?? 'You’re offline.'}</p>
         <button type="button" onClick={() => refetch()} className="text-sm font-medium text-brand">
           Retry
         </button>

@@ -42,7 +42,13 @@ export function EntriesTable({ records, timeZone }: Props) {
               <td className={`${cell} capitalize`}>{record.gender}</td>
               <td className={cell}>{formatTime(record.entryUtc, timeZone)}</td>
               <td className={cell}>
-                {record.exitUtc === null ? '--' : formatTime(record.exitUtc, timeZone)}
+                {record.exitUtc === null ? (
+                  <span title="Still inside">
+                    --<span className="sr-only">Still inside</span>
+                  </span>
+                ) : (
+                  formatTime(record.exitUtc, timeZone)
+                )}
               </td>
               <td className={cell}>{formatDwellShort(record.dwellMinutes)}</td>
             </tr>

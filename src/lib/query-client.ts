@@ -11,7 +11,8 @@ export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 30_000,
-      retry: (failureCount, { status }) => failureCount < 2 && (!status || status >= 500),
+      retry: (failureCount, { status, timedOut }) =>
+        failureCount < 2 && !timedOut && (!status || status === 429 || status >= 500),
     },
   },
 })

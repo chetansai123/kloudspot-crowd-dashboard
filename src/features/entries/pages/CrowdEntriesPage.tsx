@@ -7,27 +7,27 @@ import { useFilters } from '@/filters/context'
 
 function Entries() {
   const { site } = useFilters()
-  const { query, page, goToPage } = useEntryExit()
+  const { query, page, totalPages, goToPage } = useEntryExit()
 
   return (
-    <DataState
-      query={query}
-      isEmpty={({ records }) => records.length === 0}
-      emptyMessage="No entries recorded for this day."
-      className="h-96"
-    >
-      {({ records, totalPages }) => (
-        <>
+    <>
+      <DataState
+        query={query}
+        isEmpty={({ records }) => records.length === 0}
+        emptyMessage="No entries recorded for this day."
+        className="h-96"
+      >
+        {({ records }) => (
           <div
             aria-busy={query.isPlaceholderData}
             className={query.isPlaceholderData ? 'opacity-50' : ''}
           >
             <EntriesTable records={records} timeZone={site.timezone} />
           </div>
-          <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
-        </>
-      )}
-    </DataState>
+        )}
+      </DataState>
+      {totalPages > 0 && <Pagination page={page} totalPages={totalPages} onChange={goToPage} />}
+    </>
   )
 }
 

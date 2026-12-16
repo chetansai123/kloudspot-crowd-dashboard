@@ -47,6 +47,10 @@ button {
     radial-gradient(circle at 50% 45%, #0a5d5c 0%, #282829 100%);
 }
 
+.brand-surface :focus-visible {
+  outline-color: white;
+}
+
 .login-surface {
   background:
     linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)),

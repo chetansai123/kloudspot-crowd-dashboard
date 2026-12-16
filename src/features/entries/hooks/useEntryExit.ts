@@ -8,7 +8,13 @@ const PAGE_SIZE = 10
 
 export function useEntryExit() {
   const { site, date, today } = useFilters()
-  const [{ page, anchor }, setView] = useState<{ page: number; anchor?: number }>({ page: 1 })
+  const [{ page, anchor, totalPages }, setView] = useState<{
+    page: number
+    anchor?: number
+    totalPages?: number
+  }>({
+    page: 1,
+  })
 
   const query = useQuery({
     queryKey: ['entry-exit', site.siteId, date, page, anchor],
@@ -27,7 +33,8 @@ export function useEntryExit() {
     setView((view) => ({
       page: nextPage,
       anchor: nextPage === 1 ? undefined : (view.anchor ?? query.data?.toUtc ?? Date.now()),
+      totalPages: query.data?.totalPages ?? view.totalPages,
     }))
 
-  return { query, page, goToPage }
+  return { query, page, totalPages: query.data?.totalPages ?? totalPages ?? 0, goToPage }
 }

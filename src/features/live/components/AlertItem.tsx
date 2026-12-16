@@ -25,7 +25,7 @@ export function AlertItem({ alert, timeZone, isNewest }: Props) {
       <div className="flex items-end justify-between gap-2">
         <p className="flex items-center gap-1.5 text-sm text-muted">
           <MapPin className="size-4 shrink-0" aria-hidden="true" />
-          {alert.zoneName}
+          {alert.zoneName}, {alert.siteName}
         </p>
         <span
           className={`rounded px-2 py-1 text-xs font-medium text-white capitalize ${severityClass[alert.severity]}`}

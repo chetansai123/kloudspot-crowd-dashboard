@@ -11,7 +11,7 @@ export function TrendIcon({ down }: { down: boolean }) {
       aria-hidden="true"
     >
       <path d="M1 8.5C3 5 5 4 7.5 5.5s4.5 2 8.8-3.8" />
-      <path d="M12.800 1.4l3.6.200-.2 3.600" />
+      <path d="M12.8 1.4l3.6.2-.2 3.6" />
     </svg>
   )
 }
