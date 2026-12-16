@@ -1,70 +1,139 @@
 # Crowd Management System
 
-Dashboard for live occupancy, footfall, dwell time, demographics and visit records, built for the Kloudspot Frontend Software Engineer assessment.
+A web dashboard that shows how busy a place is, right now and over the day. Pick a site such as a mall or an airport terminal and see how many people are inside, how long they stay, who came and went, and get an alert the moment someone enters or leaves a zone.
 
-![Overview dashboard](docs/overview.jpg)
+Built for the Kloudspot Frontend Software Engineer assessment.
 
-## Run it
+![Overview screen with occupancy, footfall, dwell time and charts](docs/overview.jpg)
 
-Requires Node 22.12 or newer.
+## What you can do
+
+| Screen        | What it shows                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| Login         | Sign in with a login ID and password                                                       |
+| Overview      | Live occupancy, footfall and average dwell time, each compared with yesterday, plus charts |
+| Crowd Entries | Every visit with entry time, exit time and time spent, page by page                        |
+| Alerts        | A side panel that fills up live as people enter and leave                                  |
+
+You can switch site and pick an earlier date. All times are shown in the site's own timezone.
+
+Three words used on screen:
+
+- **Occupancy**: people inside at a given moment.
+- **Footfall**: the number of entries during the day.
+- **Dwell time**: how long a person stays.
+
+## Screenshots
+
+The overview above shows staging data. The pictures below use made-up sample data.
+
+| Login                                 | Crowd Entries                                                     |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| ![Login screen](docs/login.jpg)       | ![Table of visits with page numbers](docs/entries.jpg)            |
+| **Live alerts**                       | **On a phone**                                                    |
+| ![Alerts side panel](docs/alerts.jpg) | <img src="docs/mobile.jpg" alt="Overview on a phone" width="260"> |
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
+git clone https://github.com/chetansai123/kloudspot-crowd-dashboard.git
+cd kloudspot-crowd-dashboard
 npm install
 npm run dev
 ```
 
-Sign in with a Kloudspot staging account.
+Open the address the terminal prints (usually http://localhost:5173) and sign in with a Kloudspot staging account. No accounts or passwords are stored in this repository.
 
-The API base URL defaults to the staging server. To change it, copy `.env.example` to `.env`.
+The app talks to the Kloudspot staging server by default. To use another server, copy `.env.example` to `.env` and change `VITE_API_URL`.
 
-| Command         | Does                   |
-| --------------- | ---------------------- |
-| `npm run build` | Type-check and bundle  |
-| `npm run lint`  | Lint with oxlint       |
-| `npm test`      | Unit tests with Vitest |
+| Command         | What it does                         |
+| --------------- | ------------------------------------ |
+| `npm run dev`   | Start the app for development        |
+| `npm run build` | Check types and build for production |
+| `npm test`      | Run the unit tests                   |
+| `npm run lint`  | Check the code for common mistakes   |
 
-The build in `dist/` is static and runs on any host. `vercel.json` sends every route to `index.html`, so refreshing a page works on Vercel.
+## How it works
 
-## Stack
+```mermaid
+flowchart LR
+  user([You]) --> app[Dashboard in the browser]
+  app -- "asks for figures (REST)" --> api[Kloudspot API]
+  api -- "answers" --> app
+  api -. "pushes live events (Socket.IO)" .-> app
+```
 
-React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts, Socket.IO client, Axios, Zod and Radix Dialog.
+1. You sign in and the server returns a token that lasts one hour.
+2. The app sends that token with every request.
+3. Figures and tables are fetched when needed and refreshed while you look at today.
+4. Live occupancy and alerts are pushed by the server, so the page updates without a reload.
 
-## Structure
+| Data               | Source                                                                  |
+| ------------------ | ----------------------------------------------------------------------- |
+| Login              | `POST /api/auth/login`                                                  |
+| Sites              | `GET /api/sites`                                                        |
+| Figures and charts | `POST /api/analytics/` `footfall`, `dwell`, `occupancy`, `demographics` |
+| Visits             | `POST /api/analytics/entry-exit`                                        |
+| Live updates       | Socket.IO events `live_occupancy` and `alert`                           |
+
+## Built with
+
+| Tool                    | Used for                             |
+| ----------------------- | ------------------------------------ |
+| React 19 and TypeScript | The interface, with types throughout |
+| Vite                    | Development server and build         |
+| Tailwind CSS            | Styling                              |
+| TanStack Query          | Fetching, caching and refreshing     |
+| React Router            | Pages and protected routes           |
+| Recharts                | Charts                               |
+| Socket.IO client        | Live updates                         |
+| Axios and Zod           | Requests and login form checks       |
+| Radix Dialog            | Accessible side panel and phone menu |
+| Vitest                  | Unit tests                           |
+
+## Project structure
 
 ```
 src/
   app/          router, lazy pages, layout, error page and sign-out
-  features/     self-contained: auth, dashboard, entries, live
-  filters/      site and date selection, shared by the features
+  features/     one folder per area: auth, dashboard, entries, live
+  filters/      selected site and date, shared by the features
   components/   shared UI (Card, DataState, Logo, PageHeader)
   hooks/        shared hooks
   stores/       live alerts and occupancy
-  lib/          API client, errors, auth token, query client, time and format helpers
-  types/        API contract, using the backend's field names
+  lib/          API client, errors, token, query client, time and format helpers
+  types/        API contract, using the server's field names
 ```
 
-A feature never imports another feature. Anything two of them need lives in the shared folders, and `app/` puts them together.
+A feature never imports another feature. Anything two of them need lives in a shared folder, and `app/` puts them together.
 
-## Behaviour
+## Design decisions
 
-- **One path for data.** Every request goes through one Axios instance that adds the token and turns failures into `ApiError`.
-- **Sessions end cleanly.** Tokens last an hour. A 401 or 403, from the API or the socket, signs the user out and clears cached data and alerts.
-- **One set of states.** `DataState` renders loading, error with retry, and empty. If a later refresh fails, the old figures stay and are labelled as such.
-- **Live data.** `live_occupancy` updates the occupancy card and chart; `alert` fills the alerts drawer. If the connection drops, the live marker is removed and a notice appears. Today's figures and charts refresh every 30 seconds, and the first page of entries every 15.
-- **Site time.** Days, hours and times follow the selected site's timezone, not the browser's. "Today" rolls over at the site's midnight.
-- **Comparisons.** Today is compared with the same hours of yesterday; live occupancy with yesterday's average for that hour. A past day shows its average occupancy and is compared with the day before.
-- **Stable paging.** Past page 1 the table keeps a fixed end time, so new arrivals do not shift rows between pages.
-- **Slow queries.** Analytics requests can take over 10 seconds on staging, so they run in parallel behind placeholders, with a 45 second timeout.
-- **Token storage.** The JWT is kept in `sessionStorage` and is never logged.
+- **One path for every request.** A single Axios instance adds the token and turns failures into one error type.
+- **Sessions end cleanly.** A 401 or 403, from the API or the live connection, signs you out and clears cached data. A late failure from an old session is ignored.
+- **The same states everywhere.** One component handles loading, errors with a retry button, and empty results. If a refresh fails, the last figures stay and are labelled.
+- **Fair comparisons.** Today is compared with the same hours of yesterday, not the whole day. A past date is compared with the day before.
+- **Site time, not browser time.** "Today" starts at the site's midnight, including across daylight saving changes.
+- **Steady paging.** After page 1 the table keeps a fixed end time, so new arrivals do not push rows between pages.
+- **Slow queries.** Analytics requests can take over 10 seconds on staging, so they run in parallel behind placeholders with a 45 second limit.
+- **Token storage.** The token is kept in `sessionStorage`, so it survives a refresh and is gone when the tab closes. It is never logged.
 
-## Differences from the design
+## Differences from the design and known limits
 
-- The Entries screen is titled "Crowd Entries"; the prototype shows "Overview" there.
-- The API has no photos, so visitors and the signed-in user show initials or an icon.
-- The login card has a "Sign up" panel. The API has no self-registration, so it explains how to get an account.
-- Hovering the date filter names the timezone that times are shown in.
-- Alerts start from sign-in or the last page load, as the API has no alert history.
-- Button, badge and chart colours follow the design. White text on the teal button and on the orange and green badges, and the pale chart lines, are below the usual contrast guideline.
+- The entries screen is titled "Crowd Entries"; the prototype shows "Overview" there.
+- The API has no photos, so people show as initials or an icon.
+- There is no self-registration in the API, so "Sign up" explains how to get an account.
+- Alerts start from sign-in or the last page load, because the API has no alert history.
+- Occupancy is shown per site, not per zone.
+- Colours follow the design. White text on the teal button and on the orange and green badges, and the pale chart lines, are below the usual contrast guideline.
 - The English/Arabic toggle is not included, as the brief does not ask for translation.
 
-The logo and login photo come from the assessment's Figma prototype.
+## Deploy
+
+`npm run build` produces static files in `dist/` that run on any host. `vercel.json` is included, so on Vercel you can import the repository and deploy with no extra settings.
+
+---
+
+The logo and login photo come from the assessment's Figma prototype and belong to their owners.
