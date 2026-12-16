@@ -1,16 +1,16 @@
 import { Demographics } from '@/features/dashboard/components/Demographics'
 import { KpiRow } from '@/features/dashboard/components/KpiRow'
 import { OccupancyChart } from '@/features/dashboard/components/OccupancyChart'
-import { PageHeader } from '@/features/filters/components/PageHeader'
+import { PageHeader } from '@/features/layout/PageHeader'
 
 export default function OverviewPage() {
   return (
     <>
       <PageHeader title="Overview" />
-      <h2 className="font-semibold">Occupancy</h2>
+      <h2 className="font-medium">Occupancy</h2>
       <KpiRow />
       <OccupancyChart />
-      <h2 className="font-semibold">Demographics</h2>
+      <h2 className="font-medium">Demographics</h2>
       <Demographics />
     </>
   )

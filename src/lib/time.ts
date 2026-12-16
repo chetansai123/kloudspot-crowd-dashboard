@@ -9,6 +9,9 @@ export const toDateKey = (timeZone: string, utc = Date.now()) =>
 export const formatTime = (utc: number, timeZone: string) =>
   format(utc, { timeZone, hour: '2-digit', minute: '2-digit' })
 
+export const formatClock = (utc: number, timeZone: string) =>
+  format(utc, { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, 'en-GB')
+
 export const formatHour = (utc: number, timeZone: string) =>
   format(utc, { timeZone, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }, 'en-GB')
 
@@ -45,16 +48,19 @@ export function startOfDay(dateKey: string, timeZone: string) {
   return midnight - offsetMs(guess, timeZone)
 }
 
+export const shiftDateKey = (dateKey: string, days: number) =>
+  new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
+
 export function dayRanges(dateKey: string, timeZone: string, now = Date.now()) {
   const fromUtc = startOfDay(dateKey, timeZone)
-  const toUtc = Math.min(now, fromUtc + DAY_MS - 1)
-  const previousKey = new Date(Date.parse(`${dateKey}T00:00:00Z`) - DAY_MS)
-    .toISOString()
-    .slice(0, 10)
-  const previousFrom = startOfDay(previousKey, timeZone)
+  const toUtc = Math.min(now, startOfDay(shiftDateKey(dateKey, 1), timeZone) - 1)
+  const previousFrom = startOfDay(shiftDateKey(dateKey, -1), timeZone)
 
   return {
     current: { fromUtc, toUtc },
-    previous: { fromUtc: previousFrom, toUtc: previousFrom + (toUtc - fromUtc) },
+    previous: {
+      fromUtc: previousFrom,
+      toUtc: Math.min(previousFrom + (toUtc - fromUtc), fromUtc - 1),
+    },
   }
 }

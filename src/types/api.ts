@@ -2,6 +2,7 @@ export type LoginRequest = { email: string; password: string }
 export type LoginResponse = { token: string }
 
 export type SecurityLevel = 'high' | 'medium' | 'low'
+export type Severity = SecurityLevel
 
 export type Zone = { zoneId: string; name: string; securityLevel: SecurityLevel }
 
@@ -37,7 +38,7 @@ export type EntryExitRecord = {
   gender: 'male' | 'female'
   zoneId: string
   zoneName: string
-  severity: SecurityLevel
+  severity: Severity
   entryUtc: number
   entryLocal: string
   exitUtc: number | null
@@ -56,9 +57,9 @@ export type EntryExitResponse = RangeRequest & {
 export type AlertEvent = {
   eventId: string
   ts: number
-  direction: string
+  direction: 'entry' | 'exit' | 'zone-exit'
   personName: string
-  severity: SecurityLevel
+  severity: Severity
   zoneId: string
   zoneName: string
   siteId: string

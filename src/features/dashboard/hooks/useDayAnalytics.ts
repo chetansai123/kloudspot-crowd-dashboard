@@ -3,10 +3,10 @@ import { useFilters } from '@/features/filters/context'
 import { dayRanges } from '@/lib/time'
 import type { RangeRequest } from '@/types/api'
 
-const REFRESH_MS = 30_000
+export const REFRESH_MS = 30_000
 
 export function useDayAnalytics<T>(name: string, fetcher: (range: RangeRequest) => Promise<T>) {
-  const { site, date, today } = useFilters()
+  const { site, date, isToday } = useFilters()
 
   return useQuery({
     queryKey: [name, site.siteId, date],
@@ -18,6 +18,6 @@ export function useDayAnalytics<T>(name: string, fetcher: (range: RangeRequest) 
       ])
       return { current, previous }
     },
-    refetchInterval: date === today ? REFRESH_MS : false,
+    refetchInterval: isToday ? REFRESH_MS : false,
   })
 }

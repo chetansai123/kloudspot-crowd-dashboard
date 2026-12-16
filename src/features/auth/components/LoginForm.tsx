@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { Eye, EyeOff } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { z } from 'zod'
 import { login } from '@/features/auth/api'
 import { TextField } from '@/features/auth/components/TextField'
@@ -21,6 +21,12 @@ export function LoginForm() {
   })
   const error = validationError ?? mutation.error?.message
   const rejected = Boolean(validationError) || mutation.error?.status === 401
+  const errorId = useId()
+  const fieldProps = {
+    'aria-invalid': rejected,
+    'aria-required': true,
+    'aria-describedby': error ? errorId : undefined,
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -37,14 +43,14 @@ export function LoginForm() {
         name="email"
         type="text"
         autoComplete="username"
-        aria-invalid={rejected}
+        {...fieldProps}
       />
       <TextField
         label="Password *"
         name="password"
         type={showPassword ? 'text' : 'password'}
         autoComplete="current-password"
-        aria-invalid={rejected}
+        {...fieldProps}
         action={
           <button
             type="button"
@@ -57,7 +63,7 @@ export function LoginForm() {
         }
       />
       {error && (
-        <p role="alert" className="text-sm text-down">
+        <p id={errorId} role="alert" className="text-sm text-down">
           {error}
         </p>
       )}

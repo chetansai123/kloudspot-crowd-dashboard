@@ -17,7 +17,7 @@ export function DataState<T>({
   emptyMessage = 'No data for this day.',
   className = 'h-24',
 }: Props<T>) {
-  const { data, error, refetch } = query
+  const { data, error, fetchStatus, refetch } = query
 
   if (data === undefined) {
     if (!error) {
@@ -39,11 +39,25 @@ export function DataState<T>({
     )
   }
 
-  if (isEmpty?.(data)) {
-    return (
-      <p className={`grid place-content-center text-sm text-muted ${className}`}>{emptyMessage}</p>
-    )
-  }
+  const staleReason = error ? 'Couldn’t refresh.' : fetchStatus === 'paused' && 'You’re offline.'
 
-  return children(data)
+  return (
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
+      {isEmpty?.(data) ? (
+        <p className={`grid place-content-center text-sm text-muted ${className}`}>
+          {emptyMessage}
+        </p>
+      ) : (
+        children(data)
+      )}
+      {staleReason && (
+        <p role="status" className="text-center text-xs text-down">
+          {staleReason} Showing the last data.{' '}
+          <button type="button" onClick={() => refetch()} className="font-medium underline">
+            Retry
+          </button>
+        </p>
+      )}
+    </div>
+  )
 }

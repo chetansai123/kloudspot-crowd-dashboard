@@ -1,21 +1,19 @@
 import { Calendar } from 'lucide-react'
 import { useRef } from 'react'
 import { useFilters } from '@/features/filters/context'
+import { formatLongDate } from '@/lib/time'
 
 export function DateFilter() {
-  const { date, today, selectDate } = useFilters()
+  const { date, today, isToday, selectDate } = useFilters()
   const inputRef = useRef<HTMLInputElement>(null)
-  const label =
-    date === today
-      ? 'Today'
-      : new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', { dateStyle: 'medium' })
+  const label = isToday ? 'Today' : formatLongDate(Date.parse(`${date}T00:00:00Z`), 'UTC')
 
   return (
     <div className="relative">
       <button
         type="button"
         onClick={() => inputRef.current?.showPicker()}
-        className="flex min-w-40 items-center gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm"
+        className="flex items-center whitespace-nowrap sm:min-w-40 gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm"
       >
         <Calendar className="size-4" aria-hidden="true" />
         {label}

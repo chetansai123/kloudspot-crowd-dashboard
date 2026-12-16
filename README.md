@@ -29,7 +29,7 @@ React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts
 
 ```
 src/
-  app/          router and lazy pages
+  app/          router, lazy pages, error page and sign-out
   components/   shared UI (Card, DataState, Logo)
   lib/          API client, errors, auth token, query client, time and format helpers
   types/        API contract, using the backend's field names
@@ -44,11 +44,12 @@ src/
 
 ## Behaviour
 
-- **One path for data.** Every request goes through one Axios instance that adds the token and turns failures into `ApiError`. A 401 signs the user out.
-- **One set of states.** `DataState` renders loading, error with retry, and empty for every widget.
-- **Live data.** `live_occupancy` updates the occupancy card and chart; `alert` fills the alerts drawer. Footfall, dwell time and demographics refresh every 30 seconds.
-- **Site time.** Days, hours and times follow the selected site's timezone, not the browser's.
-- **Comparisons.** Today is compared with the same hours of yesterday.
+- **One path for data.** Every request goes through one Axios instance that adds the token and turns failures into `ApiError`.
+- **Sessions end cleanly.** Tokens last an hour. A 401 or 403, from the API or the socket, signs the user out and clears cached data and alerts.
+- **One set of states.** `DataState` renders loading, error with retry, and empty. If a later refresh fails, the old figures stay and are labelled as such.
+- **Live data.** `live_occupancy` updates the occupancy card and chart; `alert` fills the alerts drawer. If the connection drops, the live marker is removed and a notice appears. Footfall, dwell time and demographics refresh every 30 seconds.
+- **Site time.** Days, hours and times follow the selected site's timezone, not the browser's. "Today" rolls over at the site's midnight.
+- **Comparisons.** Today is compared with the same hours of yesterday; live occupancy with yesterday's average for that hour. A past day shows its average occupancy and is compared with the day before.
 - **Stable paging.** Past page 1 the table keeps a fixed end time, so new arrivals do not shift rows between pages.
 - **Token storage.** The JWT is kept in `sessionStorage` and is never logged.
 
@@ -57,4 +58,9 @@ src/
 - The Entries screen is titled "Crowd Entries"; the prototype shows "Overview" there.
 - The API has no photos, so visitors and the signed-in user show initials or an icon.
 - The login card has a "Sign up" panel. The API has no self-registration, so it explains how to get an account.
+- The page header names the timezone that times are shown in.
+- Alerts start from sign-in, as the API has no alert history.
+- The alert badge colours follow the design; white text on the orange one is below the usual contrast guideline.
 - The English/Arabic toggle is not included, as the brief does not ask for translation.
+
+The login photo comes from the assessment's Figma prototype.

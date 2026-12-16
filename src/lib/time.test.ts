@@ -22,3 +22,16 @@ describe('time', () => {
     expect(previous.toUtc).toBe(now - 86_400_000)
   })
 })
+
+describe('days with a clock change', () => {
+  const later = Date.parse('2027-01-01T00:00:00Z')
+
+  it.each([
+    ['2026-03-08', 23],
+    ['2026-11-01', 25],
+  ])('covers all of %s in Los Angeles (%i hours)', (day, hours) => {
+    const { current, previous } = dayRanges(day, 'America/Los_Angeles', later)
+    expect(current.toUtc - current.fromUtc + 1).toBe(hours * 3_600_000)
+    expect(previous.toUtc).toBeLessThan(current.fromUtc)
+  })
+})

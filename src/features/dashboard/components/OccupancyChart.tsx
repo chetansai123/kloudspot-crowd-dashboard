@@ -11,7 +11,7 @@ import { useLiveOccupancy } from '@/features/live/hooks/useLiveData'
 const series = [{ key: 'avg', name: 'Occupancy', color: 'var(--color-occupancy)' }]
 
 export function OccupancyChart() {
-  const { site, date, today } = useFilters()
+  const { site, isToday } = useFilters()
   const live = useLiveOccupancy(site.siteId)
   const occupancy = useDayAnalytics('occupancy', getOccupancy)
 
@@ -27,15 +27,17 @@ export function OccupancyChart() {
       >
         {({ current }) => {
           const buckets = trimLeadingEmpty(current.buckets, (bucket) => bucket.avg)
-          const isToday = date === today
-          const data =
-            isToday && live ? [...buckets, { utc: live.ts, avg: live.siteOccupancy }] : buckets
+          const livePoint =
+            isToday && live && live.ts > (buckets.at(-1)?.utc ?? 0)
+              ? { utc: live.ts, avg: live.siteOccupancy }
+              : undefined
+          const data = livePoint ? [...buckets, livePoint] : buckets
           return (
             <TimeSeriesChart
               data={data}
               series={series}
               timeZone={site.timezone}
-              liveAt={isToday ? data.at(-1)?.utc : undefined}
+              liveAt={livePoint?.utc}
             />
           )
         }}

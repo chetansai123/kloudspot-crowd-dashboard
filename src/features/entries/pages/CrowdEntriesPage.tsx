@@ -2,7 +2,7 @@ import { DataState } from '@/components/DataState'
 import { EntriesTable } from '@/features/entries/components/EntriesTable'
 import { Pagination } from '@/features/entries/components/Pagination'
 import { useEntryExit } from '@/features/entries/hooks/useEntryExit'
-import { PageHeader } from '@/features/filters/components/PageHeader'
+import { PageHeader } from '@/features/layout/PageHeader'
 import { useFilters } from '@/features/filters/context'
 
 function Entries() {
@@ -18,7 +18,12 @@ function Entries() {
     >
       {({ records, totalPages }) => (
         <>
-          <EntriesTable records={records} timeZone={site.timezone} />
+          <div
+            aria-busy={query.isPlaceholderData}
+            className={query.isPlaceholderData ? 'opacity-50' : ''}
+          >
+            <EntriesTable records={records} timeZone={site.timezone} />
+          </div>
           <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
         </>
       )}

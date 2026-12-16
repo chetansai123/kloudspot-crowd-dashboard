@@ -22,7 +22,7 @@ export function EntriesTable({ records, timeZone }: Props) {
         <tbody className="divide-y divide-line text-muted tabular-nums">
           {records.map((record) => (
             <tr key={`${record.personId}-${record.entryUtc}`}>
-              <td className="px-5 py-2.5">
+              <td className="px-5 py-2.5 whitespace-nowrap">
                 <span className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
@@ -33,12 +33,16 @@ export function EntriesTable({ records, timeZone }: Props) {
                   {record.personName}
                 </span>
               </td>
-              <td className="px-5 py-2.5 capitalize">{record.gender}</td>
-              <td className="px-5 py-2.5">{formatTime(record.entryUtc, timeZone)}</td>
-              <td className="px-5 py-2.5">
+              <td className="px-5 py-2.5 whitespace-nowrap capitalize">{record.gender}</td>
+              <td className="px-5 py-2.5 whitespace-nowrap">
+                {formatTime(record.entryUtc, timeZone)}
+              </td>
+              <td className="px-5 py-2.5 whitespace-nowrap">
                 {record.exitUtc === null ? '--' : formatTime(record.exitUtc, timeZone)}
               </td>
-              <td className="px-5 py-2.5">{formatDwellShort(record.dwellMinutes)}</td>
+              <td className="px-5 py-2.5 whitespace-nowrap">
+                {formatDwellShort(record.dwellMinutes)}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -7,6 +7,7 @@ export type Filters = {
   selectSite: (siteId: string) => void
   date: string
   today: string
+  isToday: boolean
   selectDate: (date: string) => void
 }
 

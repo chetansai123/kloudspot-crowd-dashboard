@@ -1,5 +1,5 @@
-import { PersonStanding } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { FemaleIcon, MaleIcon } from '@/features/dashboard/components/PersonIcons'
 import type { DemographicsBucket } from '@/types/api'
 
 export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }) {
@@ -7,8 +7,8 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
   const female = buckets.reduce((sum, bucket) => sum + bucket.female, 0)
   const malePercent = Math.round((male / (male + female)) * 100)
   const slices = [
-    { name: 'Males', value: malePercent, color: 'var(--color-male)' },
-    { name: 'Females', value: 100 - malePercent, color: 'var(--color-female)' },
+    { name: 'Males', value: malePercent, color: 'var(--color-male)', Icon: MaleIcon },
+    { name: 'Females', value: 100 - malePercent, color: 'var(--color-female)', Icon: FemaleIcon },
   ]
 
   return (
@@ -21,6 +21,8 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
               dataKey="value"
               innerRadius={60}
               outerRadius={80}
+              startAngle={105}
+              endAngle={465}
               paddingAngle={4}
               cornerRadius={5}
               isAnimationActive={false}
@@ -38,9 +40,9 @@ export function DemographicsDonut({ buckets }: { buckets: DemographicsBucket[] }
         </p>
       </div>
       <ul className="grid gap-1 text-sm">
-        {slices.map(({ name, value, color }) => (
+        {slices.map(({ name, value, color, Icon }) => (
           <li key={name} className="flex items-center gap-2">
-            <PersonStanding className="size-5" style={{ color }} aria-hidden="true" />
+            <Icon color={color} />
             <span>
               <strong>{value}%</strong> {name}
             </span>

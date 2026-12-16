@@ -7,11 +7,13 @@ import { FiltersProvider } from '@/features/filters/FiltersProvider'
 import { Sidebar } from '@/features/layout/Sidebar'
 import { AlertsDrawer } from '@/features/live/components/AlertsDrawer'
 import { useLiveConnection } from '@/features/live/hooks/useLiveConnection'
+import { useLiveStatus } from '@/features/live/hooks/useLiveData'
 
 export default function AppShell() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   useLiveConnection()
+  const liveStatus = useLiveStatus()
 
   return (
     <FiltersProvider>
@@ -56,6 +58,11 @@ export default function AppShell() {
               </span>
             </div>
           </header>
+          {liveStatus === 'offline' && (
+            <p role="status" className="bg-white px-5 py-1.5 text-xs text-down">
+              Live updates are disconnected. Reconnecting…
+            </p>
+          )}
           <main className="grid gap-4 p-3 sm:p-5">
             <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-line/70" />}>
               <Outlet />

@@ -8,15 +8,16 @@
   --color-ink: #1f252d;
   --color-muted: #5f6773;
   --color-line: #e7eaee;
+  --color-line-strong: #d0d5dd;
   --color-canvas: #f7f8fa;
   --color-occupancy: #5f9f9d;
   --color-male: #5f9f9d;
   --color-female: #9fd5d2;
   --color-up: #0b7a55;
   --color-down: #b42323;
-  --color-severity-high: #b42323;
-  --color-severity-medium: #a85b00;
-  --color-severity-low: #0b7a55;
+  --color-severity-high: #b42318;
+  --color-severity-medium: #ff9800;
+  --color-severity-low: #00a87a;
 }
 
 body {
@@ -42,6 +43,12 @@ button {
   background:
     url('/network.svg') center / cover,
     linear-gradient(180deg, #1b383b 0%, #0b5c59 45%, #172a2d 100%);
+}
+
+.login-surface {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)),
+    url('/login-bg.jpg') center / cover;
 }
 
 .drawer[data-state='open'] {
