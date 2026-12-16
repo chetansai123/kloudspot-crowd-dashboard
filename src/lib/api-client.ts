@@ -5,7 +5,7 @@ import { authToken } from '@/lib/auth-token'
 
 const SESSION_ENDED_STATUSES = [401, 403]
 
-export const apiClient = axios.create({ baseURL: `${env.apiUrl}/api`, timeout: 20_000 })
+export const apiClient = axios.create({ baseURL: `${env.apiUrl}/api`, timeout: 45_000 })
 
 apiClient.interceptors.request.use((config) => {
   const token = authToken.get()
