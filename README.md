@@ -2,6 +2,8 @@
 
 Dashboard for live occupancy, footfall, dwell time, demographics and visit records, built for the Kloudspot Frontend Software Engineer assessment.
 
+![Overview dashboard](docs/overview.jpg)
+
 ## Run it
 
 Requires Node 22+.
