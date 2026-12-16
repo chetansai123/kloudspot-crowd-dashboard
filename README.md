@@ -53,7 +53,7 @@ src/
 - **Site time.** Days, hours and times follow the selected site's timezone, not the browser's. "Today" rolls over at the site's midnight.
 - **Comparisons.** Today is compared with the same hours of yesterday; live occupancy with yesterday's average for that hour. A past day shows its average occupancy and is compared with the day before.
 - **Stable paging.** Past page 1 the table keeps a fixed end time, so new arrivals do not shift rows between pages.
-- **Slow queries.** Analytics requests took 9 to 17 seconds against staging, more than the brief's 2 to 5 second target. They run in parallel behind placeholders, with a 45 second timeout.
+- **Slow queries.** Analytics requests can take over 10 seconds on staging, so they run in parallel behind placeholders, with a 45 second timeout.
 - **Token storage.** The JWT is kept in `sessionStorage` and is never logged.
 
 ## Differences from the design
