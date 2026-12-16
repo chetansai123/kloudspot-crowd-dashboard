@@ -1,6 +1,5 @@
 import { Navigate } from 'react-router'
-import { Logo } from '@/components/Logo'
-import { LoginForm } from '@/features/auth/components/LoginForm'
+import { AuthCard } from '@/features/auth/components/AuthCard'
 import { useAuthToken } from '@/features/auth/useAuthToken'
 
 export default function LoginPage() {
@@ -13,12 +12,7 @@ export default function LoginPage() {
         <br />
         <span className="whitespace-nowrap">Crowd Management System</span>
       </h1>
-      <div className="w-full max-w-sm justify-self-center overflow-hidden rounded-xl bg-white shadow-2xl lg:w-80">
-        <div className="brand-surface grid h-24 place-content-center">
-          <Logo />
-        </div>
-        <LoginForm />
-      </div>
+      <AuthCard />
     </main>
   )
 }

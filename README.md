@@ -54,4 +54,5 @@ src/
 
 - The Entries screen is titled "Crowd Entries"; the prototype shows "Overview" there.
 - The API has no photos, so visitors and the signed-in user show initials or an icon.
+- The login card has a "Sign up" panel. The API has no self-registration, so it explains how to get an account.
 - The English/Arabic toggle is not included, as the brief does not ask for translation.
