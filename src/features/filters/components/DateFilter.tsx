@@ -4,7 +4,7 @@ import { useFilters } from '@/features/filters/context'
 import { formatLongDate } from '@/lib/time'
 
 export function DateFilter() {
-  const { date, today, isToday, selectDate } = useFilters()
+  const { site, date, today, isToday, selectDate } = useFilters()
   const inputRef = useRef<HTMLInputElement>(null)
   const label = isToday ? 'Today' : formatLongDate(Date.parse(`${date}T00:00:00Z`), 'UTC')
 
@@ -13,6 +13,7 @@ export function DateFilter() {
       <button
         type="button"
         onClick={() => inputRef.current?.showPicker()}
+        title={`Times in ${site.timezone}`}
         className="flex items-center whitespace-nowrap sm:min-w-50 gap-2 rounded-md h-10 border border-line-strong bg-white px-4 text-base"
       >
         <Calendar className="size-4" aria-hidden="true" />

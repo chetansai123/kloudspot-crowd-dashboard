@@ -58,7 +58,7 @@ src/
 - The Entries screen is titled "Crowd Entries"; the prototype shows "Overview" there.
 - The API has no photos, so visitors and the signed-in user show initials or an icon.
 - The login card has a "Sign up" panel. The API has no self-registration, so it explains how to get an account.
-- The page header names the timezone that times are shown in.
+- Hovering the date filter names the timezone that times are shown in.
 - Alerts start from sign-in, as the API has no alert history.
 - The alert badge colours follow the design; white text on the orange one is below the usual contrast guideline.
 - The English/Arabic toggle is not included, as the brief does not ask for translation.

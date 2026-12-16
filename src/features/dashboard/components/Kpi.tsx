@@ -1,4 +1,4 @@
-import { TrendingDown, TrendingUp } from 'lucide-react'
+import { TrendIcon } from '@/features/dashboard/components/TrendIcon'
 import { percentChange } from '@/lib/format'
 
 type Props = { label: string; value: string; current: number; previous: number; isToday: boolean }
@@ -6,7 +6,6 @@ type Props = { label: string; value: string; current: number; previous: number; 
 export function Kpi({ label, value, current, previous, isToday }: Props) {
   const change = percentChange(current, previous)
   const comparedTo = isToday ? 'yesterday' : 'the previous day'
-  const Icon = change !== null && change < 0 ? TrendingDown : TrendingUp
 
   return (
     <div>
@@ -18,7 +17,7 @@ export function Kpi({ label, value, current, previous, isToday }: Props) {
         </p>
       ) : (
         <p className="grid gap-1 text-sm font-light text-ink">
-          <Icon className={`size-4 ${change < 0 ? 'text-down' : 'text-up'}`} aria-hidden="true" />
+          <TrendIcon down={change < 0} />
           {change === 0
             ? `Same as ${comparedTo}`
             : `${Math.abs(change)}% ${change > 0 ? 'More' : 'Less'} than ${comparedTo}`}

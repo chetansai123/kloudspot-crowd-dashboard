@@ -19,7 +19,10 @@ export function Pagination({ page, totalPages, onChange }: Props) {
       </button>
       {pageItems(page, totalPages).map((item, index) =>
         item === 'gap' ? (
-          <span key={`gap-${index}`} className="px-2 text-muted">
+          <span
+            key={`gap-${index}`}
+            className="grid size-8 place-content-center rounded-md border border-ink/60 text-sm"
+          >
             …
           </span>
         ) : (
