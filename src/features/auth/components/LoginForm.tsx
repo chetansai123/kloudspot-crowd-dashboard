@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { z } from 'zod'
 import { login } from '@/features/auth/api'
+import { TextField } from '@/features/auth/components/TextField'
 import { authToken } from '@/lib/auth-token'
 
 const schema = z.object({
@@ -10,16 +11,16 @@ const schema = z.object({
   password: z.string().min(1, 'Enter your password.'),
 })
 
-const inputClass = 'w-full rounded-md border border-line px-3 py-3 text-sm aria-invalid:border-down'
-
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [validationError, setValidationError] = useState<string>()
   const mutation = useMutation({
     mutationFn: login,
+    retry: (failureCount, { status }) => !status && failureCount < 1,
     onSuccess: ({ token }) => authToken.set(token),
   })
   const error = validationError ?? mutation.error?.message
+  const rejected = Boolean(validationError) || mutation.error?.status === 401
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -30,37 +31,31 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="grid gap-4 p-5">
-      <label className="grid gap-1 text-xs text-muted">
-        Log In *
-        <input
-          name="email"
-          type="text"
-          autoComplete="username"
-          aria-invalid={Boolean(error)}
-          className={`${inputClass} text-ink`}
-        />
-      </label>
-      <label className="grid gap-1 text-xs text-muted">
-        Password *
-        <span className="relative">
-          <input
-            name="password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="current-password"
-            aria-invalid={Boolean(error)}
-            className={`${inputClass} pr-11 text-ink`}
-          />
+    <form onSubmit={handleSubmit} noValidate className="grid gap-5 p-5 pt-6">
+      <TextField
+        label="Log In *"
+        name="email"
+        type="text"
+        autoComplete="username"
+        aria-invalid={rejected}
+      />
+      <TextField
+        label="Password *"
+        name="password"
+        type={showPassword ? 'text' : 'password'}
+        autoComplete="current-password"
+        aria-invalid={rejected}
+        action={
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute inset-y-0 right-0 grid w-11 place-content-center text-muted"
+            className="grid size-10 place-content-center"
           >
             {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
           </button>
-        </span>
-      </label>
+        }
+      />
       {error && (
         <p role="alert" className="text-sm text-down">
           {error}

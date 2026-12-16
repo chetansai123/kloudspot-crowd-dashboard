@@ -14,6 +14,9 @@ export function toApiError(error: unknown): ApiError {
   if (!isAxiosError<{ errorMessage?: string; message?: string }>(error)) {
     return new ApiError('Something went wrong. Please try again.')
   }
+  if (error.code === 'ECONNABORTED') {
+    return new ApiError('The server took too long to respond. Please try again.')
+  }
   if (!error.response) {
     return new ApiError('Cannot reach the server. Check your connection and try again.')
   }
