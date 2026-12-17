@@ -21,6 +21,7 @@ export const liveStore = {
     notify()
   },
   addAlert: (alert: AlertEvent) => {
+    if (alerts.some(({ eventId }) => eventId === alert.eventId)) return
     alerts = [alert, ...alerts].slice(0, MAX_ALERTS)
     notify()
   },

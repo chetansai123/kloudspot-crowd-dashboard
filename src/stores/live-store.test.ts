@@ -15,6 +15,13 @@ describe('liveStore', () => {
     expect(liveStore.getAlerts()[0].eventId).toBe('500')
   })
 
+  it('ignores an alert it already holds', () => {
+    liveStore.addAlert(alert('1'))
+    liveStore.addAlert(alert('1'))
+
+    expect(liveStore.getAlerts()).toHaveLength(1)
+  })
+
   it('forgets live readings when the connection drops', () => {
     liveStore.setOccupancy(reading)
     liveStore.setStatus('offline')

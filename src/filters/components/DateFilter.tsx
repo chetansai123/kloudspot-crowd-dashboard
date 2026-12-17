@@ -12,7 +12,7 @@ export function DateFilter() {
     <div className="relative" title={`Times in ${site.timezone}`}>
       <button
         type="button"
-        onClick={() => inputRef.current?.showPicker()}
+        onClick={() => inputRef.current?.showPicker?.()}
         className="flex items-center whitespace-nowrap sm:min-w-50 gap-2 rounded-md h-10 border border-line-strong bg-white px-4 text-base"
       >
         <Calendar className="size-4" aria-hidden="true" />
@@ -24,7 +24,7 @@ export function DateFilter() {
         value={date}
         max={today}
         onChange={(event) => selectDate(event.target.value)}
-        onClick={(event) => event.currentTarget.showPicker()}
+        onClick={(event) => event.currentTarget.showPicker?.()}
         tabIndex={-1}
         aria-label="Date"
         className="absolute inset-0 cursor-pointer opacity-0"
