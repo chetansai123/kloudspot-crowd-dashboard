@@ -4,6 +4,8 @@ A web dashboard that shows how busy a place is, right now and over the day. Pick
 
 Built for the Kloudspot Frontend Software Engineer assessment.
 
+**Live demo:** https://kloudspot-crowd-dashboard-ecru.vercel.app (sign in with a Kloudspot staging account)
+
 ![Overview screen with occupancy, footfall, dwell time and charts](docs/overview.jpg)
 
 ## What you can do
